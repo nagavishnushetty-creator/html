@@ -1,0 +1,62 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>All Input Elements Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; }
+    .container {
+      width: 350px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    form { display: flex; flex-direction: column; }
+    input, textarea, select, button { margin: 8px 0; padding: 8px; }
+    h2 { text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>All Input Elements Form</h2>
+    <form onsubmit="handleSubmit(event)">
+      <input type="text" name="text" placeholder="Text">
+      <input type="password" name="password" placeholder="Password">
+      <input type="email" name="email" placeholder="Email">
+      <input type="number" name="number" placeholder="Number">
+      <input type="date" name="date">
+      <input type="time" name="time">
+      <input type="color" name="color">
+      <label><input type="checkbox" name="agree"> Agree</label>
+      <div>
+        <label><input type="radio" name="radio" value="A"> A</label>
+        <label><input type="radio" name="radio" value="B"> B</label>
+      </div>
+      <input type="range" name="range" min="0" max="100">
+      <input type="file" name="file">
+      <input type="url" name="url" placeholder="Website">
+      <input type="tel" name="tel" placeholder="Phone">
+      <input type="search" name="search" placeholder="Search">
+      <textarea name="message" placeholder="Message"></textarea>
+      <select name="select">
+        <option value="">Select</option>
+        <option value="X">X</option>
+        <option value="Y">Y</option>
+      </select>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const obj = {};
+      formData.forEach((value, key) => obj[key] = value);
+      localStorage.setItem("formData", JSON.stringify(obj));
+      alert("Form data saved to localStorage!");
+    }
+  </script>
+</body>
+</html>

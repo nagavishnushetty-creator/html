@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+    .container {
+      max-width: 400px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    input, textarea, select, button {
+      padding: 8px;
+      font-size: 14px;
+    }
+    button {
+      background: #007bff;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+      border: 1px solid #ccc;
+      margin-top: 20px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Feedback Form</h2>
+    <form id="feedbackForm">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <select name="rating" required>
+        <option value="">Rate Us</option>
+        <option value="Excellent">Excellent</option>
+        <option value="Good">Good</option>
+        <option value="Average">Average</option>
+        <option value="Poor">Poor</option>
+      </select>
+      <textarea name="message" placeholder="Your Feedback" rows="4" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+
+    <h3>Stored Feedback (JSON):</h3>
+    <pre id="output"></pre>
+  </div>
+
+  <script>
+    const form = document.getElementById('feedbackForm');
+    const output = document.getElementById('output');
+
+    // Load existing feedback from localStorage
+    let feedbackData = JSON.parse(localStorage.getItem('feedbackData')) || [];
+
+    // Display stored feedback
+    function displayFeedback() {
+      output.textContent = JSON.stringify(feedbackData, null, 2);
+    }
+    displayFeedback();
+
+    // Handle form submission
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const feedback = {};
+      formData.forEach((value, key) => {
+        feedback[key] = value;
+      });
+
+      // Add new feedback to array
+      feedbackData.push(feedback);
+
+      // Save to localStorage
+      localStorage.setItem('feedbackData', JSON.stringify(feedbackData));
+
+      // Refresh display
+      displayFeedback();
+
+      // Reset form
+      form.reset();
+    });
+  </script>
+</body>
+</html>
